@@ -1,1 +1,48 @@
-<p>my-tickets works!</p>
+<div class="my-registration">
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">MY ACCOUNT</span>
+      <h2>My Registrations</h2>
+      <p class="subtitle">
+        Showing saved registrations for <strong>{{ activeEmail() }}</strong>
+      </p>
+    </div>
+    <a routerLink="/CollegeEvent" class="browse-link">+ Browse More Events</a>
+  </div>
+
+  @if (loading()) {
+    <div class="state-card">Loading your registrations from the database...</div>
+  } @else if (errorMessage()) {
+    <div class="state-card error">{{ errorMessage() }}</div>
+  } @else if (registrations().length === 0) {
+    <div class="state-card">
+      <p>You have not registered for any events yet.</p>
+      <a routerLink="/CollegeEvent" class="primary-btn">Explore Events</a>
+    </div>
+  } @else {
+    <div class="events">
+      @for (reg of registrations(); track reg.id ?? reg.eventId) {
+        <div class="eventcard">
+          <img [src]="getEventImage(reg)" [alt]="reg.eventName" />
+
+          <div class="card-content">
+            <span class="registered-badge">✓ Confirmed Ticket</span>
+            <h3>{{ reg.eventName }}</h3>
+            <p>🗓️ Date: {{ reg.eventDate }}</p>
+            <p>📍 Venue: {{ reg.venue }}</p>
+          </div>
+
+          <div class="card-footer">
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="cancelRegistration(reg)"
+            >
+              Cancel Registration
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

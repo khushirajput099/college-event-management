@@ -1,0 +1,57 @@
+
+<div class="calendar-container">
+  <div class="calendar-header">
+    <h2>Event Calendar</h2>
+    <p>Check your upcoming college events</p>
+  </div>
+  <div class="calendar-box">
+    <div class="month-navigation">
+      <button (click)="previousMonth()">&#10094;</button>
+      <h3>{{ monthYear }}</h3>
+      <button (click)="nextMonth()">&#10095;</button>
+    </div>
+    <div class="calendar-grid">
+
+      <!-- Week Days -->
+      @for (day of weekDays; track day) {
+        <div class="weekday">{{ day }}</div>
+      }
+
+      <!-- Calendar Dates -->
+      @for (day of calendarDays; track $index) {
+
+        @if (day === null) {
+          <div class="empty-date"></div>
+        } @else {
+          <div
+            class="calendar-date"
+            [class.selected]="selectedDate === day"
+            [class.has-event]="hasEvent(day)"
+            (click)="selectDate(day)">
+            {{ day }}
+          </div>
+        }
+      }
+    </div>
+
+    @if (selectedDate !== null) {
+  <div class="selected-info">
+    <h3>Events on {{ selectedDate }} {{ monthYear }}</h3>
+
+    @if (getSelectedEvents().length > 0) {
+      @for (event of getSelectedEvents(); track event.id) {
+        <div class="event-details">
+          <h4>{{ event.name }}</h4>
+          <p>Category: {{ event.category }}</p>
+          <p>Date: {{ event.date }}</p>
+          <p>Venue: {{ event.venue }}</p>
+        </div>
+      }
+    } @else {
+      <p>No events on this date.</p>
+    }
+  </div>
+}
+  </div>
+
+</div>

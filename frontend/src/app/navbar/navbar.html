@@ -1,1 +1,28 @@
-<p>navbar works!</p>
+<nav class="navbar">
+  <a class="logo" routerLink="/Home">
+    <span class="logo-icon">🎓</span>
+    <span>College<span class="highlight">Events</span></span>
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/Home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+    <a routerLink="/CollegeEvent" routerLinkActive="active">Events</a>
+    <a routerLink="/AboutUs" routerLinkActive="active">About Us</a>
+    <a routerLink="/Calender" routerLinkActive="active">Calender</a>
+    
+    <a routerLink="/MyTickets" routerLinkActive="active">My Registration</a>
+    
+    @if (api.currentUser(); as user) {
+      <span class="user-pill">{{ user.fullName }}</span>
+      <button type="button" class="logout-btn" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/Login" routerLinkActive="active">Login</a>
+    }
+  </div>
+
+  <button class="get-started" routerLink="/CollegeEvent">
+    Explore Events <span>→</span>
+  </button>
+</nav>

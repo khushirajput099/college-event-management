@@ -1,0 +1,142 @@
+<div class="events-page">
+  <!-- Events Hero -->
+  <section class="events-hero">
+    <div class="hero-text">
+      <p class="eyebrow">CAMPUS LIFE</p>
+      <h1>Explore College Events</h1>
+      <p>
+        Discover exciting events, meet new people, and create unforgettable
+        college memories.
+      </p>
+    </div>
+    <div class="hero-badge">Dreams · Participate · Excel</div>
+  </section>
+
+  <!-- Events Section -->
+  <section class="events-section">
+    <div class="events-heading">
+      <div>
+        <p class="section-label">WHAT'S HAPPENING</p>
+        <h2>Be a Part of Something Amazing</h2>
+      </div>
+      <span class="event-count">{{ events().length }} Events</span>
+    </div>
+
+    @if (statusMessage(); as msg) {
+      <div class="status-banner" [class.success]="msg.type === 'success'" [class.error]="msg.type === 'error'">
+        <span>{{ msg.text }}</span>
+        <button type="button" class="dismiss-btn" (click)="statusMessage.set(null)">✕</button>
+      </div>
+    }
+
+    <div class="category-buttons">
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="isCategoryActive('ALL')"
+        (click)="filterEvents('ALL')"
+      >
+        <span>▦</span> All Events
+      </button>
+
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="isCategoryActive('MUSIC')"
+        (click)="filterEvents('MUSIC')"
+      >
+        <span>♫</span> Music
+      </button>
+
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="isCategoryActive('SPORTS')"
+        (click)="filterEvents('SPORTS')"
+      >
+        <span>🏆</span> Sports
+      </button>
+
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="isCategoryActive('EDUCATIONAL')"
+        (click)="filterEvents('EDUCATIONAL')"
+      >
+        <span>🎓</span> Educational
+      </button>
+
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="isCategoryActive('CULTURAL')"
+        (click)="filterEvents('CULTURAL')"
+      >
+        <span>🎭</span> Cultural
+      </button>
+
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="isCategoryActive('ProgrammingEvents')"
+        (click)="filterEvents('ProgrammingEvents')"
+      >
+        <span>💻</span> Programming
+      </button>
+
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="isCategoryActive('TRADESHOW')"
+        (click)="filterEvents('TRADESHOW')"
+      >
+        <span>🏢</span> Trade Show
+      </button>
+
+      <button
+        type="button"
+        class="category-btn"
+        [class.active]="isCategoryActive('ENTERTAINMENT')"
+        (click)="filterEvents('ENTERTAINMENT')"
+      >
+        <span>✨</span> Entertainment
+      </button>
+    </div>
+
+    <div class="events">
+      @for (event of events(); track event.id) {
+        <div class="eventcard">
+          <div class="card-media">
+            <img [src]="event.image" [alt]="event.name" />
+            <span class="category-pill">{{ event.category }}</span>
+          </div>
+
+          <div class="card-content">
+            <h3>{{ event.name }}</h3>
+            <p>🗓️ {{ event.date }}</p>
+            <p> ⌛ {{ event.time }}</p>
+             <p>📍 {{ event.venue }}</p> 
+          </div>
+
+          <div class="card-actions">
+            <button
+              type="button"
+              class="register-btn"
+              [class.registered]="isRegistered(event.id)"
+              [disabled]="isRegistered(event.id) || registeringId() === event.id"
+              (click)="registerEvent(event)"
+            >
+              @if (registeringId() === event.id) {
+                Registering...
+              } @else if (isRegistered(event.id)) {
+                ✓ Registered
+              } @else {
+                Register Now
+              }
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

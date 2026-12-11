@@ -1,0 +1,52 @@
+<div class="dashboard-container">
+
+  <h2>Organizer Dashboard</h2>
+  <p>Manage your college events</p>
+
+  <div class="event-form">
+    <h3>Add New Event</h3>
+
+    <form #eventForm="ngForm"
+    (ngSubmit)="addEvent()">
+
+      <label>Event Name</label>
+      <input
+        type="text"
+        [(ngModel)]="eventName"
+        name="eventName"
+        placeholder="Enter event name"
+        required>
+
+      <label>Category</label>
+      <select [(ngModel)]="category" name="category" required>
+        <option value="">Select Category</option>
+        <option value="MUSIC">Music</option>
+        <option value="SPORTS">Sports</option>
+        <option value="EDUCATIONAL">Educational</option>
+        <option value="CULTURAL">Cultural</option>
+        <option value="PROGRAMMING">Programming</option>
+        <option value="TRADESHOW">Tradeshow</option>
+        <option value="ENTERTAINMENT">Entertainment</option>
+        
+        
+      </select>
+
+      <label>Event Date</label>
+      <input type="date" [(ngModel)]="eventDate" name="eventDate" required>
+
+      <label>Event Time</label>
+      <input type="time" [(ngModel)]="eventTime" name="eventTime" required>
+
+      <label>Venue</label>
+      <input type="text" [(ngModel)]="venue" name="venue" placeholder="Enter venue" required>
+
+      <label>Event Image URL</label>
+      <input type="text" [(ngModel)]="image" name="image" placeholder="Enter image URL">
+
+      <button type="submit"
+      [disabled]="eventForm.invalid">Add Event</button>
+
+    </form>
+  </div>
+
+</div>
